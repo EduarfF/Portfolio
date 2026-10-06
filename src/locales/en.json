@@ -3,16 +3,16 @@
     "intro_section": {
       "greeting": "Hi, I'm Eduard",
       "position": "Frontend Developer",
-      "description": "I build modern, functional, and user-centric interfaces.",
+      "description": "I create modern and functional user-oriented interfaces. In addition to classic development, I have solid experience in creating WordPress sites using Elementor and Bricks Builder. I skillfully combine the capabilities of designers with writing custom code, creating adaptive, fast and scalable web solutions.",
       "cv-button": "Download CV",
       "templates-done-text": "Projects Completed",
       "templates-done-number": "10",
       "experience-years-text": "Years of Experience",
-      "experience-years-number": "2"
+      "experience-years-number": "3"
     },
     "about_me_section": {
       "about_me": "About Me",
-      "description": "Frontend Developer with expert knowledge of HTML5, CSS3, and JavaScript, specializing in responsive landing pages and high-conversion HTML emails. I create modern, interactive user interfaces using React and TypeScript with a focus on UI/UX and pixel-perfect design. With hands-on experience in HubSpot, Mailchimp, and WordPress, I bridge the gap between marketing needs and technical execution. My background with Java and SQL (PostgreSQL/MySQL) provides a deep understanding of the full development lifecycle. I deliver clean code, meet tight deadlines, and am fluent in English.",
+      "description": "Front-end developer with expert knowledge of HTML5, CSS3 and JavaScript, specializing in responsive landing pages and high-converting HTML emails. I create modern, interactive user interfaces using React and TypeScript with a focus on UI/UX and pixel-perfect design. With hands-on experience with HubSpot, Mailchimp and WordPress (particularly with Elementor and Bricks builders), I skillfully combine the capabilities of builders with writing custom code. My experience with Java and SQL (PostgreSQL/MySQL) provides a deep understanding of the full development lifecycle. I deliver clean code, adhere to tight deadlines and am fluent in English.",
       "stats": {
         "location_label": "Location",
         "location_value": "Kharkiv, Ukraine",
@@ -33,7 +33,9 @@
       "subtitle": "My professional journey in development and the academic foundation that helps me build quality products.",
       "web_developer": "Web Developer",
       "web_description": "Specialized in building responsive email campaigns and landing pages from scratch based on custom designs. Ensured pixel-perfect layouts and consistent rendering across all major email clients and browsers.",
+      "web_description_02": "I currently specialize in WordPress web development, creating responsive websites and landing pages from scratch based on designs from Figma. I work with Elementor and Bricks builders, combining their flexibility with writing clean custom code (HTML/CSS/JS/PHP). I manage version control and teamwork via Bitbucket, ensuring pixel-perfect layouts, high performance, and scalability of projects.",
       "web_date": "Dec 2024 — Apr 2026",
+      "web_date_02": "Jul 2026 - Oct 2026",
       "unv_route": "Bachelor of Computer Science",
       "unv_name": "National Technical University 'KhPI'",
       "unv_description": "Focusing on IT project management, software architecture, and advanced web development principles.",
@@ -59,6 +61,12 @@
         },
         "landing_gh": {
           "description": "Development and setup of a HubSpot page. Exposed key layout blocks to the admin panel for flexible editing and integrated platform-specific forms."
+        },
+        "landing_eak": {
+          "description": "The project involved designing a structure of dozens of interconnected pages. The main page is shown as a demonstration."
+        },
+        "landing_can": {
+          "description": "The project is a comprehensive e-commerce website with a catalog, product cards, and an ordering system. The demo shows the home page."
         },
         "email_hb": {
           "description": "Pixel-perfect HTML email development for HubSpot. Conducted rigorous testing across Android, iOS, Gmail, Outlook, and Samsung Mail."

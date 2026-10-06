@@ -17,7 +17,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ id }) => {
   const developerData = {
     name: "Eduard",
     role: "Frontend Developer",
-    stack: ["HTML", "CSS", "JS", "React", "TypeScript", "Next.js"],
+    stack: ["HTML", "CSS", "JS", "React", "TypeScript", "Wordpress", "Next.js"],
     coding_stats: {
       codewars: "450+ tasks",
       leetcode: "320+ solved",

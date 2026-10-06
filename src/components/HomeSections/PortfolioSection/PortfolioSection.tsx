@@ -22,21 +22,21 @@ type Project = LegacyProject | PetProject;
 
 const PROJECTS: Project[] = [
   {
-    id: 1,
+    id: 3,
     category: "landings",
     description: "home_page.portfolio_section.projects.landing_wp.description",
     image: "/images/img-01.png",
     stack: ["WordPress", "HTML5", "SCSS", "JavaScript", "jQuery"],
   },
   {
-    id: 2,
+    id: 4,
     category: "landings",
     description: "home_page.portfolio_section.projects.landing_hb.description",
     image: "/images/img-02.webp",
     stack: ["HubSpot", "HTML5", "SCSS", "JavaScript", "jQuery"],
   },
   {
-    id: 3,
+    id: 5,
     category: "landings",
     description:
       "home_page.portfolio_section.projects.landing_shopify.description",
@@ -44,14 +44,27 @@ const PROJECTS: Project[] = [
     stack: ["Shopify", "HTML5", "SCSS", "JavaScript", "jQuery"],
   },
   {
-    id: 4,
+    id: 6,
     category: "landings",
     description: "home_page.portfolio_section.projects.landing_gh.description",
     image: "/images/img-04.webp",
     stack: ["HubSpot", "HTML5", "SCSS", "JavaScript", "jQuery"],
+  }, {
+    id: 1,
+    category: "landings",
+    description: "home_page.portfolio_section.projects.landing_eak.description",
+    image: "/images/img-10.png",
+    stack: ["Wordpress", "Elementor", "SCSS", "JavaScript"],
   },
   {
-    id: 5,
+    id: 2,
+    category: "landings",
+    description: "home_page.portfolio_section.projects.landing_can.description",
+    image: "/images/img-11.png",
+    stack: ["Wordpress", "Woocommerce", "Elementor", "SCSS", "JavaScript"],
+  },
+  {
+    id: 7,
     category: "emails",
     description: "home_page.portfolio_section.projects.email_hb.description",
     image: "/images/img-05.webp",
@@ -67,7 +80,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 6,
+    id: 8,
     category: "emails",
     description:
       "home_page.portfolio_section.projects.email_klaviyo.description",
@@ -84,7 +97,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 7,
+    id: 9,
     category: "emails",
     description:
       "home_page.portfolio_section.projects.email_customer.description",
@@ -101,7 +114,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 8,
+    id: 10,
     category: "emails",
     description:
       "home_page.portfolio_section.projects.email_mailchimp.description",
@@ -118,7 +131,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 9,
+    id: 11,
     category: "emails",
     description:
       "home_page.portfolio_section.projects.email_active.description",
@@ -134,13 +147,13 @@ const PROJECTS: Project[] = [
       "w3validator",
     ],
   },
-  {
-    id: 10,
-    category: "pet",
-    stack: ["HTML, CSS, JS"],
-    image: "/images/img-10.jpg",
-    url: "/projects/wordbreaker",
-  },
+  // {
+  //   id: 10,
+  //   category: "pet",
+  //   stack: ["HTML, CSS, JS"],
+  //   image: "/images/img-10.jpg",
+  //   url: "/projects/wordbreaker",
+  // },
 ];
 
 interface PortfolioSectionProps {
@@ -149,8 +162,11 @@ interface PortfolioSectionProps {
 
 const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<"landings" | "emails" | "pet">(
-    "pet",
+  // const [activeTab, setActiveTab] = useState<"landings" | "emails" | "pet">(
+  //   "pet",
+  // );
+  const [activeTab, setActiveTab] = useState<"landings" | "emails">(
+    "landings",
   );
   const [flippedId, setFlippedId] = useState<number | null>(null);
 
@@ -176,7 +192,7 @@ const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
 
           <div className="flex flex-col items-center">
             <div className="inline-flex p-1.5 bg-slate-200/50 dark:bg-slate-800/50 rounded-2xl border border-slate-300/30">
-              {(["pet", "landings", "emails"] as const).map((tab) => (
+              {(["landings", "emails"] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => {
