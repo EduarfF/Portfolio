@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Code2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 
 type TabType = "landings" | "emails" | "pet";
 
