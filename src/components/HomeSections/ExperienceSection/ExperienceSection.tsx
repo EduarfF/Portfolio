@@ -18,8 +18,8 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ id }) => {
   const experiences = [
     {
       type: "work",
-      title: t("home_page.experience_section.web_developer"),
-      company: "",
+      title: t("home_page.experience_section.web_developer_01"),
+      company: t("home_page.experience_section.web_company_01"),
       period: t("home_page.experience_section.web_date_02"),
       description: t("home_page.experience_section.web_description_02"),
       tags: [
@@ -36,8 +36,8 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ id }) => {
     },
     {
       type: "work",
-      title: t("home_page.experience_section.web_developer"),
-      company: "",
+      title: t("home_page.experience_section.web_developer_02"),
+      company: t("home_page.experience_section.web_company_02"),
       period: t("home_page.experience_section.web_date"),
       description: t("home_page.experience_section.web_description"),
       tags: [
@@ -50,6 +50,20 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ id }) => {
       ],
       icon: <Briefcase className="w-5 h-5" />,
       color: "blue",
+    },
+    {
+      type: "education",
+      title: t("home_page.experience_section.unv_master_route"),
+      company: t("home_page.experience_section.unv_name"),
+      period: t("home_page.experience_section.unv_master_date"),
+      description: t("home_page.experience_section.unv_master_description"),
+      tags: [
+        t("home_page.experience_section.unv_theme_1"),
+        t("home_page.experience_section.unv_theme_2"),
+        t("home_page.experience_section.unv_theme_3"),
+      ],
+      icon: <GraduationCap className="w-5 h-5" />,
+      color: "purple",
     },
     {
       type: "education",

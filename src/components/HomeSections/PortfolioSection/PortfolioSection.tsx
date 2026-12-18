@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ArrowUpRight, Code2, Sparkles } from "lucide-react";
+
+type TabType = "landings" | "emails" | "pet";
 
 interface BaseProject {
   id: number;
-  category: "landings" | "emails" | "pet";
+  category: TabType;
   image: string;
   stack: string[];
   description?: string;
@@ -15,7 +18,10 @@ interface LegacyProject extends BaseProject {
 
 interface PetProject extends BaseProject {
   category: "pet";
+  titleKey: string;
+  highlightsKey: string;
   url: string;
+  githubUrl?: string;
 }
 
 type Project = LegacyProject | PetProject;
@@ -49,7 +55,8 @@ const PROJECTS: Project[] = [
     description: "home_page.portfolio_section.projects.landing_gh.description",
     image: "/images/img-04.webp",
     stack: ["HubSpot", "HTML5", "SCSS", "JavaScript", "jQuery"],
-  }, {
+  },
+  {
     id: 1,
     category: "landings",
     description: "home_page.portfolio_section.projects.landing_eak.description",
@@ -147,13 +154,29 @@ const PROJECTS: Project[] = [
       "w3validator",
     ],
   },
-  // {
-  //   id: 10,
-  //   category: "pet",
-  //   stack: ["HTML, CSS, JS"],
-  //   image: "/images/img-10.jpg",
-  //   url: "/projects/wordbreaker",
-  // },
+  {
+    id: 12,
+    category: "pet",
+    titleKey: "home_page.portfolio_section.projects.pet_nutritrack.title",
+    description:
+      "home_page.portfolio_section.projects.pet_nutritrack.description",
+    highlightsKey:
+      "home_page.portfolio_section.projects.pet_nutritrack.highlights",
+    image: "/images/img-nutritrack.png", // замініть на реальний скріншот NutriTrack
+    url: "https://nutritrack-zeta-seven.vercel.app/",
+    githubUrl: "https://github.com/EduarfF/NutriTrack",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "PostgreSQL",
+      "OpenAI API",
+      "Zod",
+      "next-intl",
+    ],
+  },
 ];
 
 interface PortfolioSectionProps {
@@ -162,12 +185,7 @@ interface PortfolioSectionProps {
 
 const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
   const { t } = useTranslation();
-  // const [activeTab, setActiveTab] = useState<"landings" | "emails" | "pet">(
-  //   "pet",
-  // );
-  const [activeTab, setActiveTab] = useState<"landings" | "emails">(
-    "landings",
-  );
+  const [activeTab, setActiveTab] = useState<TabType>("landings");
   const [flippedId, setFlippedId] = useState<number | null>(null);
 
   const filteredProjects = PROJECTS.filter((p) => p.category === activeTab);
@@ -192,16 +210,16 @@ const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
 
           <div className="flex flex-col items-center">
             <div className="inline-flex p-1.5 bg-slate-200/50 dark:bg-slate-800/50 rounded-2xl border border-slate-300/30">
-              {(["landings", "emails"] as const).map((tab) => (
+              {(["landings", "emails", "pet"] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => {
                     setActiveTab(tab);
                     setFlippedId(null);
                   }}
-                  className={`py-2 px-1 w-22 text-[10px] min-[500px]:w-32.5 min-[500px]:px-4 min-[500px]:py-3 min-[500px]:text-sm rounded-xl font-bold transition-all duration-300 whitespace-nowrap ${
+                  className={`py-2 px-2 w-24 text-[11px] min-[500px]:w-32.5 min-[500px]:px-4 min-[500px]:py-3 min-[500px]:text-sm rounded-xl font-bold transition-all duration-300 whitespace-nowrap ${
                     activeTab === tab
-                      ? "bg-white dark:bg-slate-700  text-yellow-500"
+                      ? "bg-white dark:bg-slate-700 text-yellow-500 shadow-sm"
                       : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
                   }`}
                 >
@@ -209,7 +227,7 @@ const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
                     ? "Landing Pages"
                     : tab === "emails"
                       ? "Emails"
-                      : "PetProjects"}
+                      : "Pet Projects"}
                 </button>
               ))}
             </div>
@@ -314,80 +332,85 @@ const PortfolioSection: React.FC<PortfolioSectionProps> = ({ id }) => {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500">
+          <div className="max-w-3xl mx-auto space-y-6">
             {filteredProjects.map((project) => {
               if (project.category !== "pet") return null;
+
+              const rawHighlights = t(project.highlightsKey, {
+                returnObjects: true,
+              });
+              const highlights = Array.isArray(rawHighlights)
+                ? (rawHighlights as string[])
+                : [];
+
+              const liveDemoLabel = t("home_page.portfolio_section.live_demo", {
+                defaultValue: "Live Demo",
+              });
+
               return (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <article
                   key={project.id}
-                  className="group relative block overflow-hidden rounded-2xl bg-slate-900 aspect-video shadow-2xl transition-all duration-300"
+                  className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 md:p-7 rounded-2xl transition-all duration-300"
                 >
-                  <img
-                    src={project.image}
-                    className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-50"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent" />
-                  <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
-                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2 flex items-center gap-2">
-                      <svg
-                        className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+                    <div>
+                      <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white">
+                        {t(project.titleKey)}
+                      </h3>
+                      <p className="text-sm font-medium text-yellow-500">
+                        AI Full-Stack Project
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-yellow-500 text-slate-900 text-xs font-bold hover:bg-yellow-400 transition-colors"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M14 5l7 7m0 0l-7 7m7-7H3"
-                        />
-                      </svg>
-                    </h3>
+                        {liveDemoLabel}
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors"
+                        >
+                          <Code2 className="w-4 h-4" />
+                          GitHub
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <div className="absolute top-3 left-3 flex gap-1">
+
+                  <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                    {project.description ? t(project.description) : ""}
+                  </p>
+
+                  {highlights.length > 0 && (
+                    <ul className="space-y-1.5 mb-5 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+                      {highlights.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex flex-wrap gap-2">
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-blue-500/20 backdrop-blur-md border border-blue-500 rounded-full text-[10px] font-bold uppercase tracking-wider text-blue-400"
+                        className="px-3 py-1 text-xs select-none pointer-events-none font-semibold rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
-                </a>
+                </article>
               );
             })}
-
-            {[1, 2].map((i) => (
-              <div
-                key={`skeleton-${i}`}
-                className="relative overflow-hidden rounded-2xl bg-slate-900/50 border-2 border-slate-700 aspect-video flex items-center justify-center group"
-              >
-                <div className="absolute inset-0 bg-linear-to-r from-transparent via-slate-800/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
-
-                <div className="flex flex-col items-center gap-3 text-slate-700 transition-colors">
-                  <svg
-                    className="w-8 h-8"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="1.5"
-                      d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em]">
-                    {t("home_page.portfolio_section.waiting")}
-                  </span>
-                </div>
-              </div>
-            ))}
           </div>
         )}
       </div>

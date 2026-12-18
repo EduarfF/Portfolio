@@ -6,9 +6,9 @@
       "description": "I create modern and functional user-oriented interfaces. In addition to classic development, I have solid experience in creating WordPress sites using Elementor and Bricks Builder. I skillfully combine the capabilities of designers with writing custom code, creating adaptive, fast and scalable web solutions.",
       "cv-button": "Download CV",
       "templates-done-text": "Projects Completed",
-      "templates-done-number": "10",
+      "templates-done-number": "20",
       "experience-years-text": "Years of Experience",
-      "experience-years-number": "3"
+      "experience-years-number": "2"
     },
     "about_me_section": {
       "about_me": "About Me",
@@ -31,15 +31,21 @@
     "experience_section": {
       "title": "Experience & Education",
       "subtitle": "My professional journey in development and the academic foundation that helps me build quality products.",
-      "web_developer": "Web Developer",
+      "web_developer_01": "Frontend Developer",
+      "web_company_01": "Webcoder",
+      "web_developer_02": "Email & Landing Page Developer",
+      "web_company_02": "DCreative",
       "web_description": "Specialized in building responsive email campaigns and landing pages from scratch based on custom designs. Ensured pixel-perfect layouts and consistent rendering across all major email clients and browsers.",
-      "web_description_02": "I currently specialize in WordPress web development, creating responsive websites and landing pages from scratch based on designs from Figma. I work with Elementor and Bricks builders, combining their flexibility with writing clean custom code (HTML/CSS/JS/PHP). I manage version control and teamwork via Bitbucket, ensuring pixel-perfect layouts, high performance, and scalability of projects.",
-      "web_date": "Dec 2024 — Apr 2026",
-      "web_date_02": "Jul 2026 - Oct 2026",
+      "web_description_02": "I specialize in WordPress web development, creating responsive websites and landing pages from scratch based on designs from Figma. I work with Elementor and Bricks builders, combining their flexibility with writing clean custom code (HTML/CSS/JS/PHP). I manage version control and teamwork via Bitbucket, ensuring pixel-perfect layouts, high performance, and scalability of projects.",
+      "web_date": "Nov 2024 — Apr 2026",
+      "web_date_02": "Aug 2026 — Oct 2026",
+      "unv_master_route": "Master of Computer Science",
+      "unv_master_description": "Deepening knowledge in software architecture, IT project management, and modern development practices.",
+      "unv_master_date": "2025 — 2026",
       "unv_route": "Bachelor of Computer Science",
       "unv_name": "National Technical University 'KhPI'",
       "unv_description": "Focusing on IT project management, software architecture, and advanced web development principles.",
-      "unv_date": "2021 — Present (5th Year)",
+      "unv_date": "2021 — 2025",
       "unv_theme_1": "Computer Science",
       "unv_theme_2": "Project Management",
       "unv_theme_3": "Software Engineering"
@@ -82,6 +88,16 @@
         },
         "email_active": {
           "description": "Email development and QA for Active Campaign. Tested rendering across desktop, tablet, and mobile devices (Samsung, iPhone)."
+        },
+        "pet_nutritrack": {
+          "title": "NutriTrack — AI-Powered Nutrition & Diet Tracking Web App",
+          "description": "Full-stack web application for daily nutrition monitoring, macronutrient analytics, and personalized dietary recommendations powered by the OpenAI API.",
+          "highlights": [
+            "AI meal estimation & editable confirmation from free-text entries",
+            "Automatic allergen detection against user profile settings",
+            "Interactive food diary, calendar & macro progress rings",
+            "7-day analytics charts & multilingual UI (next-intl)"
+          ]
         }
       }
     }
